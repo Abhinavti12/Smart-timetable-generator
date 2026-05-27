@@ -1,0 +1,233 @@
+/* Interactive Timetable Grid and Card styles */
+
+.timetable-grid-wrapper {
+  flex: 1;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  overflow: auto;
+  position: relative;
+}
+
+/* Watermark */
+.grid-watermark {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 800;
+  color: HSLA(var(--primary-hue), var(--primary-sat), var(--primary-lightness), 0.03);
+  pointer-events: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.timetable-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(5, 1fr);
+  gap: 10px;
+  min-width: 800px;
+}
+
+/* Header Columns (Days) */
+.grid-header-cell {
+  padding: 12px 6px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-main);
+  background: HSLA(0, 0%, 0%, 0.12);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.grid-header-cell.corner-cell {
+  background: none;
+  border: none;
+}
+
+/* Time column cells (Leftmost) */
+.grid-time-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: HSLA(0, 0%, 0%, 0.08);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  height: var(--slot-height);
+  padding: 8px;
+}
+
+.time-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--primary);
+}
+
+.time-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Standard empty slot cells */
+.grid-slot-cell {
+  background: var(--empty-cell-bg);
+  border: 1px dashed var(--empty-cell-border);
+  border-radius: var(--radius-sm);
+  height: var(--slot-height);
+  padding: 6px;
+  position: relative;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Drag & Drop Highlight States */
+.grid-slot-cell.drag-over-valid {
+  background: HSLA(142, 72%, 45%, 0.08);
+  border: 2px dashed var(--success);
+  box-shadow: 0 0 12px var(--success-glow);
+  transform: scale(0.98);
+}
+
+.grid-slot-cell.drag-over-invalid {
+  background: HSLA(350, 89%, 60%, 0.08);
+  border: 2px dashed var(--danger);
+  box-shadow: 0 0 12px var(--danger-glow);
+  transform: scale(0.98);
+}
+
+.grid-slot-cell.drag-over-invalid::after {
+  content: 'Conflict';
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--danger);
+  background: var(--bg-surface);
+  border: 1px solid var(--danger);
+  padding: 2px 6px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  z-index: 5;
+}
+
+/* Dynamic Lesson / Subject Card */
+.timetable-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: grab;
+  position: relative;
+  z-index: 2;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  border: 1px solid transparent;
+  
+  /* The subject color variable is set dynamically in javascript */
+  background: linear-gradient(135deg, HSLA(0, 0%, 100%, 0.05) 0%, HSLA(0, 0%, 0%, 0.15) 100%);
+  border-left: 4px solid var(--subject-color);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 HSLA(0, 0%, 100%, 0.05);
+}
+
+.timetable-card:active {
+  cursor: grabbing;
+}
+
+.timetable-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md), 0 4px 12px HSLA(0, 0%, 0%, 0.15);
+  border-color: HSLA(0, 0%, 100%, 0.15);
+}
+
+.timetable-card.dragging {
+  opacity: 0.35;
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.card-subject {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-main);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.card-teacher {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-room {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  background: HSLA(0, 0%, 0%, 0.1);
+  padding: 1px 4px;
+  border-radius: 3px;
+  width: fit-content;
+}
+
+/* Card Conflict Overlay */
+.timetable-card.has-conflict {
+  border: 1px solid var(--danger);
+  border-left-width: 4px;
+  animation: shake 0.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 12px var(--danger-glow);
+}
+
+.conflict-warning-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--danger);
+  color: var(--text-inverse);
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+  cursor: help;
+  z-index: 5;
+}
+
+/* Shaking animation for conflict cards */
+@keyframes shake {
+  0% { transform: rotate(-0.5deg); }
+  100% { transform: rotate(0.5deg); }
+}

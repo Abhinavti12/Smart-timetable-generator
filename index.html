@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroTime | Smart Timetable Generator</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A premium, interactive AI-powered timetable generator. Build optimized, conflict-free school schedules with drag-and-drop ease.">
+  <meta name="keywords" content="timetable generator, school scheduler, conflict resolver, drag and drop schedule, class schedule builder">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./src/styles/variables.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/dashboard.css">
+  <link rel="stylesheet" href="./src/styles/timetable.css">
+  <link rel="stylesheet" href="./src/styles/forms.css">
+  <link rel="stylesheet" href="./src/styles/animations.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Glassy Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon" id="logo-icon-svg"></div>
+        <div class="logo-text">
+          <h1>AeroTime</h1>
+          <span>Smart Timetable Generator</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button id="btn-load-demo" class="btn btn-secondary">
+          <span class="btn-icon" id="icon-demo-svg"></span>
+          Load Demo Data
+        </button>
+        <button id="btn-generate" class="btn btn-primary btn-glow">
+          <span class="btn-icon" id="icon-bolt-svg"></span>
+          Generate Schedule
+        </button>
+        <button id="btn-clear" class="btn btn-danger">
+          <span class="btn-icon" id="icon-trash-svg"></span>
+          Clear All
+        </button>
+        
+        <div class="header-divider"></div>
+        
+        <button id="btn-import-export" class="btn btn-icon-only" title="Import/Export Backup">
+          <span class="btn-icon" id="icon-database-svg"></span>
+        </button>
+        <button id="btn-print" class="btn btn-icon-only" title="Print Timetable (PDF)">
+          <span class="btn-icon" id="icon-printer-svg"></span>
+        </button>
+        <button id="theme-toggle" class="btn btn-icon-only" title="Toggle Theme">
+          <span class="btn-icon" id="icon-theme-svg"></span>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Sidebar Panels (Inputs) -->
+      <aside class="app-sidebar">
+        <div class="sidebar-tabs">
+          <button class="tab-trigger active" data-tab="tab-classes" id="tab-btn-classes">
+            <span class="tab-icon" id="icon-users-svg"></span>
+            Classes
+          </button>
+          <button class="tab-trigger" data-tab="tab-subjects" id="tab-btn-subjects">
+            <span class="tab-icon" id="icon-book-svg"></span>
+            Subjects
+          </button>
+          <button class="tab-trigger" data-tab="tab-teachers" id="tab-btn-teachers">
+            <span class="tab-icon" id="icon-teacher-svg"></span>
+            Teachers
+          </button>
+          <button class="tab-trigger" data-tab="tab-rooms" id="tab-btn-rooms">
+            <span class="tab-icon" id="icon-home-svg"></span>
+            Rooms
+          </button>
+        </div>
+        
+        <div class="sidebar-content">
+          <!-- Classes Tab -->
+          <div class="tab-panel active" id="tab-classes">
+            <div class="panel-header">
+              <h3>Class Groups</h3>
+              <button class="btn btn-sm btn-primary btn-add-entity" data-entity="class" id="btn-add-class">+ Add</button>
+            </div>
+            <div class="entity-list-scroll">
+              <ul class="entity-list" id="list-classes"></ul>
+            </div>
+          </div>
+          
+          <!-- Subjects Tab -->
+          <div class="tab-panel" id="tab-subjects">
+            <div class="panel-header">
+              <h3>Subjects</h3>
+              <button class="btn btn-sm btn-primary btn-add-entity" data-entity="subject" id="btn-add-subject">+ Add</button>
+            </div>
+            <div class="entity-list-scroll">
+              <ul class="entity-list" id="list-subjects"></ul>
+            </div>
+          </div>
+          
+          <!-- Teachers Tab -->
+          <div class="tab-panel" id="tab-teachers">
+            <div class="panel-header">
+              <h3>Teachers</h3>
+              <button class="btn btn-sm btn-primary btn-add-entity" data-entity="teacher" id="btn-add-teacher">+ Add</button>
+            </div>
+            <div class="entity-list-scroll">
+              <ul class="entity-list" id="list-teachers"></ul>
+            </div>
+          </div>
+          
+          <!-- Rooms Tab -->
+          <div class="tab-panel" id="tab-rooms">
+            <div class="panel-header">
+              <h3>Rooms</h3>
+              <button class="btn btn-sm btn-primary btn-add-entity" data-entity="room" id="btn-add-room">+ Add</button>
+            </div>
+            <div class="entity-list-scroll">
+              <ul class="entity-list" id="list-rooms"></ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+      
+      <!-- Center Dashboard & Timetable Grid -->
+      <section class="app-workspace">
+        
+        <!-- Analytics Dashboard Widgets -->
+        <div class="analytics-row" id="analytics-widgets">
+          <!-- Will be dynamically populated -->
+        </div>
+        
+        <!-- Timetable View Controller -->
+        <div class="timetable-controls">
+          <div class="view-toggles">
+            <button class="view-btn active" data-view="class" id="btn-view-class">Class Schedule</button>
+            <button class="view-btn" data-view="teacher" id="btn-view-teacher">Teacher Schedule</button>
+            <button class="view-btn" data-view="room" id="btn-view-room">Room Schedule</button>
+          </div>
+          
+          <div class="view-selector-container">
+            <label for="view-selector" id="view-selector-label">Select Class:</label>
+            <div class="custom-select-wrapper">
+              <select id="view-selector" class="custom-select">
+                <option value="">-- Select --</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Timetable Container -->
+        <div class="timetable-grid-wrapper" id="timetable-print-area">
+          <div class="grid-watermark">AeroTime</div>
+          <div class="timetable-grid" id="timetable-grid">
+            <!-- Will be dynamically rendered by timetable-grid.js -->
+          </div>
+        </div>
+        
+      </section>
+      
+    </main>
+    
+    <!-- Modal Dialog System -->
+    <div class="modal-backdrop" id="modal-container">
+      <!-- Will be populated dynamically -->
+    </div>
+    
+  </div>
+
+  <!-- App JavaScript Modules -->
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

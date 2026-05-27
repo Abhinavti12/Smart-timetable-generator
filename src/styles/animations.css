@@ -1,0 +1,71 @@
+/* Global Transitions and Micro-Animations */
+
+/* Fade In animations for lists & components */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.entity-item {
+  animation: fadeIn var(--transition-normal) ease-out;
+}
+
+.analytics-card {
+  animation: fadeIn var(--transition-normal) ease-out;
+}
+
+/* Pulsing background glow for generator button */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 8px HSLA(var(--primary-hue), var(--primary-sat), var(--primary-lightness), 0.25);
+  }
+  50% {
+    box-shadow: 0 0 20px HSLA(var(--primary-hue), var(--primary-sat), var(--primary-lightness), 0.55);
+  }
+  100% {
+    box-shadow: 0 0 8px HSLA(var(--primary-hue), var(--primary-sat), var(--primary-lightness), 0.25);
+  }
+}
+
+.btn-glow {
+  animation: pulseGlow 3s infinite;
+}
+
+/* Scale pop animation for Modals */
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-backdrop.active .modal-card {
+  animation: modalPop var(--transition-normal) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Transition utility classes */
+.transition-all {
+  transition: all var(--transition-normal);
+}
+
+.transition-fast {
+  transition: all var(--transition-fast);
+}
+
+/* Hover scales */
+.hover-scale {
+  transition: transform var(--transition-fast);
+}
+.hover-scale:hover {
+  transform: scale(1.02);
+}
